@@ -4,7 +4,7 @@
     "emitDecoratorMetadata": true,
     "declaration": true,
     "target": "es2020",
-    "module": "CommonJS",
+    "module": "node20",
     "rootDir": "./",
     "resolveJsonModule": true,
     "removeComments": true,
@@ -19,17 +19,24 @@
     "noImplicitAny": false,
     "baseUrl": ".",
     "paths": {
-      "@api/*": ["./src/api/*"],
-      "@cache/*": ["./src/cache/*"],
-      "@config/*": ["./src/config/*"],
-      "@exceptions": ["./src/exceptions"],
-      "@libs/*": ["./src/libs/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@validate/*": ["./src/validate/*"]
+      "@api/*": ["src/api/*"],
+      "@api": ["src/api"],
+      "@cache/*": ["src/cache/*"],
+      "@cache": ["src/cache"],
+      "@config/*": ["src/config/*"],
+      "@config": ["src/config"],
+      "@exceptions/*": ["src/exceptions/*"],
+      "@exceptions": ["src/exceptions"],
+      "@libs/*": ["src/libs/*"],
+      "@libs": ["src/libs"],
+      "@utils/*": ["src/utils/*"],
+      "@utils": ["src/utils"],
+      "@validate/*": ["src/validate/*"],
+      "@validate": ["src/validate"]
     },
-    "moduleResolution": "Node"
+    "moduleResolution": "NodeNext"
   },
-  "exclude": ["node_modules", "./test", "./dist", "./prisma"],
+  "exclude": ["node_modules", "test", "dist", "prisma"],
   "include": [
     "src/**/*",
     "src/**/*.json"

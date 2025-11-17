@@ -4,7 +4,11 @@ import i18next from 'i18next';
 import path from 'path';
 
 const languages = ['en', 'pt-BR', 'es'];
-const translationsPath = path.join(__dirname, 'translations');
+
+// Resolve translations path depending on runtime (dev -> src, prod -> dist)
+const distTranslations = path.join(process.cwd(), 'dist', 'translations');
+const srcTranslations = path.join(process.cwd(), 'src', 'utils', 'translations');
+const translationsPath = fs.existsSync(distTranslations) ? distTranslations : srcTranslations;
 const configService: ConfigService = new ConfigService();
 
 const resources: any = {};

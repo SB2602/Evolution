@@ -13,6 +13,10 @@ class Redis {
   }
 
   getConnection(): RedisClientType {
+    if (!this.conf?.ENABLED) {
+      this.logger.verbose('redis disabled by config');
+      return null;
+    }
     if (this.connected) {
       return this.client;
     } else {
